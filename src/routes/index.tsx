@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
   Brain,
   Check,
   Compass,
@@ -135,7 +134,6 @@ function StickyMobileCTA() {
           className="inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-sm font-bold text-accent-foreground orange-glow"
         >
           Discover My Path
-          <ArrowUpRight className="h-4 w-4" />
         </Link>
       </div>
     </div>
@@ -201,7 +199,6 @@ function Hero() {
               className="group inline-flex items-center gap-2 rounded-full bg-accent px-7 py-4 text-base font-semibold text-accent-foreground orange-glow transition hover:translate-y-[-2px]"
             >
               Discover My Path
-              <ArrowUpRight className="h-4 w-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
             <a
               href="#journey"
