@@ -22,6 +22,13 @@
       "when": 1793941955477,
       "tag": "0002_close_direct_catalog_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796146176411,
+      "tag": "0003_scope_counsellor_request_reads_to_active_rooms",
+      "breakpoints": true
     }
   ]
 }

@@ -178,14 +178,15 @@ function DecisionRoom() {
     setConcerns((cs) => cs.map((c) => (c.id === concernId ? { ...c, status } : c)));
     if (status === "needs_counsellor") {
       const concern = concerns.find((c) => c.id === concernId);
-      if (concern && userId) {
+      if (concern && userId && decision) {
         await supabase.from("vocational_counsellor_requests").insert({
           requested_by: userId,
+          decision_id: decision.id,
           requester_role: myRole,
-          topic: `${concernLabel(concern.concern_category, "en")} — ${decision!.title}`,
+          topic: `${concernLabel(concern.concern_category, "en")} — ${decision.title}`,
           concern_category: concern.concern_category,
           conversation_summary: concern.concern_text,
-          trade_id: decision!.shortlisted_trade_ids[0] ?? null,
+          trade_id: decision.shortlisted_trade_ids[0] ?? null,
           urgency: "high",
         });
       }
