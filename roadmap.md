@@ -8,3 +8,4 @@
 - [ ] Build UNTRAP Vocational family decision-support module from uploaded SIH brief
 - [ ] Add role-scoped access and verified-data-only safeguards for vocational features
 - [ ] Verify new vocational journeys and existing career report flows
+- [ ] Simplify UNTRAP site and app UX for Gen Z, removing decorative AI-style presentation while preserving core workflows
