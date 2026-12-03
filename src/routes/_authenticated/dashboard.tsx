@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { AppShell } from "@/components/AppShell";
-import { ArrowRight, ClipboardList, MessageCircle, Map, Wrench } from "lucide-react";
+import { ArrowUpRight, ClipboardList, MessageCircle, Sparkles, Target } from "lucide-react";
 import { MoatMeters, type MoatRow } from "@/components/MoatMeters";
 import { useServerFn } from "@tanstack/react-start";
 import { generateMoatProfile } from "@/lib/moat-intelligence.functions";
@@ -97,115 +97,121 @@ function Dashboard() {
 
   return (
     <AppShell>
-      <div className="space-y-7">
-        <header className="border-b border-border pb-5">
-          <p className="text-sm font-medium text-muted-foreground">{greeting}, {s.name}</p>
-          <h1 className="mt-1 text-3xl font-bold sm:text-4xl">What’s next?</h1>
+      <div className="space-y-6 animate-break-up">
+        <header>
+          <p className="font-mono text-[10px] uppercase tracking-wider text-foreground/45">Dossier // {new Date().toISOString().slice(0, 10)} // status: active</p>
+          <p className="mt-2 text-sm font-semibold text-foreground/55">{greeting},</p>
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Welcome back, {s.name}.
+          </h1>
         </header>
 
-        <section aria-labelledby="next-step-title" className="rounded-md bg-secondary/60 p-5 sm:p-6">
-          <p className="text-sm font-semibold text-accent">Your next step</p>
-          {s.nextTask ? (
+        {/* Career identity card — Obsidian premium surface */}
+        <p className="-mb-4 font-mono text-[10px] font-bold uppercase tracking-wider text-accent">[01] Direction file</p>
+        <div className="untrap-obsidian crop-marks relative overflow-hidden rounded-lg p-6 text-background shadow-pop">
+          <div className="absolute right-5 top-5 flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-background/70 backdrop-blur">
+            <Sparkles className="h-3 w-3 text-accent" /> Direction
+          </div>
+          {s.hasReport ? (
             <>
-              <h2 id="next-step-title" className="mt-2 text-xl font-bold">{s.nextTask.title}</h2>
-              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{s.nextTask.description}</p>
-              <Button asChild variant="outline" className="mt-4 min-h-11">
-                <Link to="/roadmap">Open your plan <ArrowRight aria-hidden="true" /></Link>
-              </Button>
+              <p className="text-xs font-semibold uppercase tracking-widest text-background/55">Your current path</p>
+              <h2 className="mt-3 text-3xl font-extrabold leading-tight text-background">
+                {s.topPath ?? "Multiple paths"}
+              </h2>
+              <p className="mt-3 font-serif text-base italic font-light text-background/70">
+                "You are designing your future, one decision at a time."
+              </p>
+              <Link to="/report" className="mt-5 inline-flex items-center gap-2 rounded-full bg-background px-4 py-2 text-xs font-semibold text-foreground hover:translate-y-[-1px] transition">
+                View full report <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </>
-          ) : s.total > 0 ? (
+          ) : s.layer1Profile ? (
             <>
-              <h2 id="next-step-title" className="mt-2 text-xl font-bold">You’ve finished this plan.</h2>
-              <p className="mt-2 text-sm text-muted-foreground">Take a moment, then decide what you want to work on next.</p>
-              <Button asChild variant="outline" className="mt-4 min-h-11">
-                <Link to="/roadmap">Review your plan <ArrowRight aria-hidden="true" /></Link>
-              </Button>
-            </>
-          ) : s.hasReport ? (
-            <>
-              <h2 id="next-step-title" className="mt-2 text-xl font-bold">Turn your direction into a plan.</h2>
-              <p className="mt-2 text-sm text-muted-foreground">Choose a first action that fits your time and situation.</p>
-              <Button asChild variant="outline" className="mt-4 min-h-11">
-                <Link to="/roadmap">Build a plan <ArrowRight aria-hidden="true" /></Link>
-              </Button>
+              <p className="text-xs font-semibold uppercase tracking-widest text-background/55">Layer 1 complete</p>
+              <h2 className="mt-3 max-w-sm text-2xl font-extrabold leading-tight text-background">
+                Your working patterns are ready to explore.
+              </h2>
+              <Link to="/assessment-v2" className="mt-5 inline-flex items-center gap-2 rounded-full bg-background px-4 py-2 text-xs font-semibold text-foreground hover:translate-y-[-1px] transition">
+                Review my patterns <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </>
           ) : (
             <>
-              <h2 id="next-step-title" className="mt-2 text-xl font-bold">Start with what fits you.</h2>
-              <p className="mt-2 text-sm text-muted-foreground">A few questions can help you see your strengths and what matters to you.</p>
-              <Button asChild variant="outline" className="mt-4 min-h-11">
-                <Link to="/assessment-v2">Start discovering <ArrowRight aria-hidden="true" /></Link>
-              </Button>
+              <h2 className="mt-2 max-w-xs text-2xl font-bold leading-tight text-background">
+                Take the quiz to unlock your direction.
+              </h2>
+              <Link to="/assessment-v2" className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-accent-foreground orange-glow hover:translate-y-[-1px] transition">
+                Start 5-min quiz <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
             </>
           )}
-        </section>
-
-        <section aria-labelledby="direction-title" className="border-b border-border pb-6">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="text-sm font-semibold text-muted-foreground">Your direction</p>
-              <h2 id="direction-title" className="mt-1 text-xl font-bold">
-                {s.hasReport ? s.topPath ?? "Your career report is ready" : s.layer1Profile ? "Your first insights are ready" : "Still exploring"}
-              </h2>
-            </div>
-            {s.hasReport ? (
-              <Button asChild variant="ghost" className="min-h-11 px-2">
-                <Link to="/report">View report <ArrowRight aria-hidden="true" /></Link>
-              </Button>
-            ) : (
-              <Button asChild variant="ghost" className="min-h-11 px-2">
-                <Link to="/assessment-v2">{s.layer1Profile ? "Review insights" : "Explore"} <ArrowRight aria-hidden="true" /></Link>
-              </Button>
-            )}
-          </div>
-          {!s.hasReport && (
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              {s.layer1Profile ? "Your answers are a starting point, not a fixed label." : "You can explore at your own pace and change your mind along the way."}
-            </p>
-          )}
-        </section>
-
-        {s.total > 0 && (
-          <section aria-label="Plan progress" className="border-b border-border pb-6">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <p className="text-sm font-semibold">Your plan</p>
-                <p className="mt-1 text-sm text-muted-foreground">{s.done} of {s.total} steps complete</p>
-              </div>
-              <span className="text-xl font-bold tabular-nums">{pct}%</span>
-            </div>
-            <div className="mt-3 h-2 overflow-hidden rounded-full bg-secondary" role="progressbar" aria-label="Plan completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
-              <div className="h-full rounded-full bg-accent transition-[width]" style={{ width: `${pct}%` }} />
-            </div>
-            <Link to="/roadmap" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-accent">
-              See all steps <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </section>
-        )}
+        </div>
 
         {s.layer1Profile ? <Layer1ProfileCard profile={s.layer1Profile} /> : null}
 
-        <details className="border-b border-border pb-5">
-          <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold">More about what shapes your choices</summary>
-          <div className="mt-3">
-            <MoatMeters moat={moat} onGenerate={handleGenerateMoat} generating={generating} />
+        {/* Progress */}
+        <div className="relative overflow-hidden rounded-lg border border-foreground/12 bg-card p-5 shadow-soft">
+          <div aria-hidden className="absolute inset-0 blueprint-grid opacity-60" />
+          <div className="relative flex items-baseline justify-between">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider">[02] Runway · 30 days</p>
+            <span className="text-2xl font-extrabold tracking-tight text-foreground">{pct}<span className="text-sm font-bold text-foreground/40">%</span></span>
           </div>
-        </details>
-
-        <div className="flex flex-wrap gap-x-6 gap-y-2">
-          <Link to="/vocational" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-accent">
-            <Wrench className="h-4 w-4" aria-hidden="true" /> Explore vocational paths
-          </Link>
-          <Link to="/chat" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-accent">
-            <MessageCircle className="h-4 w-4" aria-hidden="true" /> Talk to Saarthi
-          </Link>
-          <Link to="/assessment-v2" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
-            <ClipboardList className="h-4 w-4" aria-hidden="true" /> Assessment
-          </Link>
-          <Link to="/report" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground">
-            <FileText className="h-4 w-4" aria-hidden="true" /> Career report
-          </Link>
+          <div className="relative mt-3 grid grid-cols-30 gap-[3px]" style={{ gridTemplateColumns: "repeat(30, minmax(0, 1fr))" }}>
+            {Array.from({ length: 30 }, (_, i) => (
+              <span key={i} className={`h-4 rounded-[2px] ${i < Math.round((pct / 100) * 30) ? "bg-accent" : "bg-foreground/10"}`} />
+            ))}
+          </div>
+          <p className="relative mt-3 font-mono text-[11px] text-foreground/55">{s.done} of {s.total || "—"} tasks completed</p>
         </div>
+
+        {/* Invisible Forces — UNTRAP moat */}
+        <MoatMeters moat={moat} onGenerate={handleGenerateMoat} generating={generating} />
+
+
+        {/* Today's mission */}
+        <div className="crop-marks rounded-lg border border-foreground/12 bg-card p-5 shadow-soft">
+          <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-accent">
+            <Target className="h-4 w-4" /> [03] Today's mission
+          </div>
+          {s.nextTask ? (
+            <>
+              <p className="mt-3 text-lg font-bold leading-snug">{s.nextTask.title}</p>
+              <p className="mt-1 text-sm text-foreground/60">{s.nextTask.description}</p>
+              <Link to="/roadmap" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+                Open roadmap <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </>
+          ) : s.total === 0 ? (
+            <>
+              <p className="mt-3 text-sm text-foreground/60">Build your 30-day plan from your career report.</p>
+              <Link to="/roadmap" className="mt-4 inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background">
+                Build roadmap <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            </>
+          ) : (
+            <p className="mt-3 text-sm text-foreground/60">🎉 All tasks done. Time to plan the next month.</p>
+          )}
+        </div>
+
+        {/* Saarthi CTA */}
+        <Link
+          to="/chat"
+          className="lift lift-hover group flex items-center gap-4 rounded-[24px] border border-foreground/8 bg-card p-5 shadow-soft"
+        >
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-foreground text-background">
+            <MessageCircle className="h-5 w-5" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-base font-bold">Ask Saarthi AI</p>
+            <p className="text-xs text-foreground/55">Stuck, confused, or just need to think out loud?</p>
+          </div>
+          <ArrowUpRight className="h-5 w-5 text-foreground/40 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </Link>
+
+        <Link to="/assessment-v2" className="flex items-center gap-3 rounded-2xl bg-secondary p-4 text-sm font-medium text-foreground/70 hover:text-foreground">
+          <ClipboardList className="h-4 w-4 text-accent" />
+          Retake the quiz anytime
+        </Link>
       </div>
     </AppShell>
   );

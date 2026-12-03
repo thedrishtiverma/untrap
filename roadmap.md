@@ -8,5 +8,3 @@
 - [ ] Build UNTRAP Vocational family decision-support module from uploaded SIH brief
 - [ ] Add role-scoped access and verified-data-only safeguards for vocational features
 - [ ] Verify new vocational journeys and existing career report flows
-- [ ] Simplify UNTRAP’s website and student app experience for Gen Z while preserving working features and data
-- [ ] Darken the light-theme orange CTA color to WCAG AA and verify both themes

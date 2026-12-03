@@ -2,8 +2,7 @@
 // Renders 5 force meters + decision-style badge + identity gap from
 // student_moat_profile. Score → bar with insight + suggested action.
 import { Link } from "@tanstack/react-router";
-import { Brain, Compass, Eye, Heart, Users } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Brain, Compass, Eye, Heart, Sparkles, Users } from "lucide-react";
 
 export interface MoatRow {
   family_dynamics_score: number | null;
@@ -29,7 +28,7 @@ const STYLE_BADGE: Record<string, { label: string; hint: string }> = {
   explorer: { label: "Explorer", hint: "You decide by trying many options." },
   analyzer: { label: "Analyzer", hint: "You decide once you have evidence." },
   executor: { label: "Executor", hint: "You decide by doing." },
-  avoider: { label: "Prefers smaller starts", hint: "Big decisions can feel easier when you begin with one small step." },
+  avoider: { label: "Avoider", hint: "You delay big calls. Smaller commitments help." },
 };
 
 export function MoatMeters({ moat, onGenerate, generating }: {
@@ -39,23 +38,20 @@ export function MoatMeters({ moat, onGenerate, generating }: {
 }) {
   if (!moat) {
     return (
-        <div className="rounded-md border border-border bg-card p-5">
-        <div className="flex items-center gap-2 text-sm font-semibold">
-          <Compass className="h-4 w-4 text-accent" /> What shapes your choices
+      <div className="rounded-[24px] border border-foreground/8 bg-card p-5 shadow-soft">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent">
+          <Sparkles className="h-4 w-4" /> Your invisible forces
         </div>
         <p className="mt-3 text-sm text-foreground/65">
-          Your interests are one part of a decision. Family, friends, experience, and confidence can matter too.
+          Career choices aren't made by interest alone. Family, friends, exposure, fears, and identity shape every decision. Let UNTRAP map yours.
         </p>
-        <Button
-          type="button"
+        <button
           onClick={onGenerate}
           disabled={generating}
-          variant="outline"
-          size="sm"
-          className="mt-4 min-h-11"
+          className="mt-4 inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background disabled:opacity-50"
         >
-          {generating ? "Getting things ready…" : "Explore my patterns"}
-        </Button>
+          {generating ? "Mapping…" : "Map my invisible forces"}
+        </button>
       </div>
     );
   }
@@ -92,21 +88,18 @@ export function MoatMeters({ moat, onGenerate, generating }: {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-md border border-border bg-card p-5">
+      <div className="rounded-[24px] border border-foreground/8 bg-card p-5 shadow-soft">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm font-semibold">
-            <Compass className="h-4 w-4 text-accent" /> What shapes your choices
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent">
+            <Sparkles className="h-4 w-4" /> Your invisible forces
           </div>
-          <Button
-            type="button"
+          <button
             onClick={onGenerate}
             disabled={generating}
-            variant="ghost"
-            size="sm"
-            className="min-h-11"
+            className="text-[11px] font-semibold text-foreground/50 hover:text-foreground disabled:opacity-50"
           >
-            {generating ? "Updating…" : "Update"}
-          </Button>
+            {generating ? "Updating…" : "Refresh"}
+          </button>
         </div>
 
         <div className="mt-4 space-y-4">
@@ -139,7 +132,7 @@ export function MoatMeters({ moat, onGenerate, generating }: {
           )}
           {moat.primary_fear && (
             <div className="rounded-2xl bg-secondary/60 p-3">
-              <div className="text-[10px] font-bold uppercase tracking-widest text-foreground/50">Main concern</div>
+              <div className="text-[10px] font-bold uppercase tracking-widest text-foreground/50">Invisible barrier</div>
               <p className="mt-1 text-sm font-bold capitalize">{moat.primary_fear.replace(/_/g, " ")}</p>
               <p className="mt-0.5 text-[11px] text-foreground/55 leading-snug">Saarthi works around this in your plan.</p>
             </div>
@@ -163,9 +156,9 @@ export function MoatMeters({ moat, onGenerate, generating }: {
 
       {gaps.length > 0 && (
         <div className="rounded-[20px] border border-dashed border-foreground/15 bg-card p-4">
-          <p className="text-sm font-semibold">A few questions could make this clearer</p>
-          <p className="mt-1 text-sm text-muted-foreground">Talk through them with Saarthi when you’re ready.</p>
-          <Link to="/chat" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-accent">Review with Saarthi →</Link>
+          <p className="text-xs font-bold">Saarthi has {gaps.length} question{gaps.length > 1 ? "s" : ""} for you</p>
+          <p className="mt-1 text-[11px] text-foreground/55">Answering them sharpens your invisible-forces map.</p>
+          <Link to="/chat" className="mt-3 inline-flex text-xs font-semibold text-accent">Answer in chat →</Link>
         </div>
       )}
     </div>
