@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep privileged career-match writes and AI prompt reads inside server-only helpers, with each caller authenticated before access, to prevent user-supplied scores or prompt templates from crossing the trust boundary.
+- Keep student navigation focused on a few recurring destinations and place secondary features under an accessible “More” menu, so core actions stay clear without removing existing journeys.

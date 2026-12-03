@@ -11,7 +11,7 @@ export function Layer1ProfileCard({ profile }: { profile: Layer1Profile }) {
         </span>
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            Layer 1 · Psychological intelligence
+            Your assessment
           </p>
           <h2 className="mt-1 text-xl font-bold tracking-tight">How you think, decide and keep going</h2>
         </div>
@@ -27,7 +27,7 @@ export function Layer1ProfileCard({ profile }: { profile: Layer1Profile }) {
       </ul>
 
       <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
-        A working picture built from {profile.evidenceCount} signals across {profile.dimensionsMeasured} patterns — not a fixed label.
+        Based on {profile.evidenceCount} responses across {profile.dimensionsMeasured} areas. These are patterns to explore, not fixed labels.
       </p>
     </section>
   );
