@@ -239,6 +239,34 @@ export function useLayer1Assessment() {
     setStage("questions");
   }, []);
 
+  const startReassessment = useCallback(async () => {
+    timers.current.forEach((timer) => clearTimeout(timer));
+    timers.current.clear();
+    pending.current.clear();
+    setStage("loading");
+    setError(null);
+    setFieldError(null);
+    try {
+      const device = {
+        width: typeof window !== "undefined" ? window.innerWidth : 0,
+        ua: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 120) : "",
+      };
+      const res = await start({ data: { device, intent: "reassess" } });
+      setContent(res.content);
+      setSessionId(res.session.sessionId);
+      setAnswers(res.session.answers);
+      setIndex(0);
+      setProfile(null);
+      setSaveState({ kind: "idle" });
+      setIsRetake(res.isRetake);
+      setStage(res.session.answers.length > 0 ? "questions" : "welcome");
+      questionShownAt.current = Date.now();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "We could not start a new check-in.");
+      setStage("error");
+    }
+  }, [start]);
+
   const canComplete = useMemo(
     () => (content ? isLayerComplete(content.questions, answers) : false),
     [content, answers],
@@ -291,7 +319,9 @@ export function useLayer1Assessment() {
     profile,
     canComplete,
     isLastVisible,
+    isRetake,
     beginQuestions,
+    startReassessment,
     onChange,
     onCommit,
     goNext,

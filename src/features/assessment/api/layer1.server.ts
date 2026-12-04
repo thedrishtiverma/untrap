@@ -21,6 +21,10 @@ import { hasValue, isLayerComplete, validateAnswerValue, visibleQuestions } from
 import { deriveAllEvidence, type EvidenceObject } from "../engine/evidence";
 import { inferLayer1 } from "../engine/inference";
 import { buildInsights } from "../engine/insights";
+import {
+  chooseAssessmentSessionAction,
+  type AssessmentStartIntent,
+} from "../engine/session-selection";
 
 type DB = SupabaseClient<Database>;
 
@@ -162,22 +166,49 @@ export async function startOrResumeSession(
   userId: string,
   content: Layer1Content,
   device: Record<string, unknown>,
-): Promise<{ session: Layer1SessionState; resumed: boolean }> {
-  const { data: existing, error } = await db
-    .from("ae_sessions")
-    .select("id, status, current_question_id, started_at, completed_at")
-    .eq("user_id", userId)
-    .eq("version_id", content.versionId)
-    .in("status", ["in_progress", "completed"])
-    .order("last_activity_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  if (error) fail("find session", error, GENERIC);
+  intent: AssessmentStartIntent = "continue",
+): Promise<{ session: Layer1SessionState; resumed: boolean; isRetake: boolean }> {
+  const sessionColumns = "id, status, current_question_id, started_at, completed_at";
+  const [inProgressResult, completedResult] = await Promise.all([
+    db
+      .from("ae_sessions")
+      .select(sessionColumns)
+      .eq("user_id", userId)
+      .eq("version_id", content.versionId)
+      .eq("status", "in_progress")
+      .order("last_activity_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    db
+      .from("ae_sessions")
+      .select(sessionColumns)
+      .eq("user_id", userId)
+      .eq("version_id", content.versionId)
+      .eq("status", "completed")
+      .order("completed_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+  ]);
+  if (inProgressResult.error) fail("find in-progress session", inProgressResult.error, GENERIC);
+  if (completedResult.error) fail("find completed session", completedResult.error, GENERIC);
+
+  const action = chooseAssessmentSessionAction(
+    intent,
+    Boolean(inProgressResult.data),
+    Boolean(completedResult.data),
+  );
+  const existing =
+    action === "resume_in_progress"
+      ? inProgressResult.data
+      : action === "show_latest_completed"
+        ? completedResult.data
+        : null;
 
   if (existing) {
     const answers = await loadAnswers(db, existing.id, content);
     return {
-      resumed: true,
+      resumed: action === "resume_in_progress",
+      isRetake: Boolean(completedResult.data),
       session: {
         sessionId: existing.id,
         status: existing.status as Layer1SessionState["status"],
@@ -205,6 +236,7 @@ export async function startOrResumeSession(
 
   return {
     resumed: false,
+    isRetake: intent === "reassess" || Boolean(completedResult.data),
     session: {
       sessionId: created.id,
       status: created.status as Layer1SessionState["status"],
@@ -481,6 +513,8 @@ function mergeEvidenceSignals(evidence: EvidenceObject[]): EvidenceObject[] {
 const ANALYTICS_EVENTS = new Set([
   "assessment_started",
   "assessment_resumed",
+  "assessment_retake_started",
+  "assessment_completed_viewed",
   "question_viewed",
   "question_answered",
   "question_skipped",

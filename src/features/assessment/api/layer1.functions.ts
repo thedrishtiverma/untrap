@@ -30,6 +30,7 @@ export const startLayer1Session = createServerFn({ method: "POST" })
     z
       .object({
         device: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])).optional(),
+        intent: z.enum(["continue", "reassess"]).optional().default("continue"),
       })
       .parse(data ?? {}),
   )
@@ -41,14 +42,21 @@ export const startLayer1Session = createServerFn({ method: "POST" })
         context.userId,
         content,
         data.device ?? {},
+        data.intent,
       );
-      await logAnalytics(
-        context.supabase,
-        context.userId,
-        resumed ? "assessment_resumed" : "assessment_started",
-        { layer: content.layer.slug, total: content.questions.length },
-      );
-      return { content, session };
+      const event =
+        session.status === "completed"
+          ? "assessment_completed_viewed"
+          : resumed
+            ? "assessment_resumed"
+            : data.intent === "reassess"
+              ? "assessment_retake_started"
+              : "assessment_started";
+      await logAnalytics(context.supabase, context.userId, event, {
+        layer: content.layer.slug,
+        total: content.questions.length,
+      });
+      return { content, session, isRetake };
     } catch (error) {
       throw toClientError(error);
     }
