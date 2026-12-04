@@ -44,6 +44,7 @@ export function useLayer1Assessment() {
   const [error, setError] = useState<string | null>(null);
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [profile, setProfile] = useState<Layer1Profile | null>(null);
+  const [isRetake, setIsRetake] = useState(false);
 
   const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
   const pending = useRef(new Set<string>());

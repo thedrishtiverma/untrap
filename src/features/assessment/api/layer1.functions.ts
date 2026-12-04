@@ -37,7 +37,7 @@ export const startLayer1Session = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     try {
       const content = await loadLayer1Content(context.supabase);
-      const { session, resumed } = await startOrResumeSession(
+      const { session, resumed, isRetake } = await startOrResumeSession(
         context.supabase,
         context.userId,
         content,
