@@ -29,6 +29,20 @@
       "when": 1796146176411,
       "tag": "0003_scope_counsellor_request_reads_to_active_rooms",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796402036087,
+      "tag": "0004_secure_family_invites_and_assessment_completion",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796402183616,
+      "tag": "0005_lock_invite_and_session_creation_fields",
+      "breakpoints": true
     }
   ]
 }

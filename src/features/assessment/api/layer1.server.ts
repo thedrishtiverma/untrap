@@ -195,7 +195,6 @@ export async function startOrResumeSession(
     .insert({
       user_id: userId,
       version_id: content.versionId,
-      status: "in_progress",
       current_layer_id: content.layer.id,
       current_question_id: content.questions[0]?.id ?? null,
       device: device as never,
@@ -305,15 +304,19 @@ export async function saveAnswer(
   });
   if (hErr) console.error("[layer1] answer history", hErr);
 
-  const { error: uErr } = await db
-    .from("ae_sessions")
-    .update({
+  const { updateAssessmentSessionProgress } = await import("@/lib/trusted-data.server");
+  const { data: updatedSession, error: uErr } = await updateAssessmentSessionProgress(
+    userId,
+    input.sessionId,
+    {
       current_question_id: question.id,
       current_layer_id: content.layer.id,
       last_activity_at: new Date().toISOString(),
-    })
-    .eq("id", input.sessionId);
-  if (uErr) console.error("[layer1] session touch", uErr);
+    },
+  );
+  if (uErr || !updatedSession) {
+    console.error("[layer1] session touch", uErr ?? "Session not found");
+  }
 
   return { ok: true };
 }
@@ -386,11 +389,15 @@ export async function completeLayer1(
   );
   if (pErr) fail("persist profile", pErr, GENERIC);
 
-  const { error: sErr } = await db
-    .from("ae_sessions")
-    .update({ status: "completed", completed_at: completedAt, last_activity_at: completedAt })
-    .eq("id", sessionId);
-  if (sErr) fail("complete session", sErr, GENERIC);
+  const { completeAssessmentSession } = await import("@/lib/trusted-data.server");
+  const { data: completedSession, error: sErr } = await completeAssessmentSession(
+    userId,
+    sessionId,
+    completedAt,
+  );
+  if (sErr || !completedSession) {
+    fail("complete session", sErr ?? new Error("Session not found"), GENERIC);
+  }
 
   await db.from("ae_audit").insert({
     session_id: sessionId,

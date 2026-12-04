@@ -46,3 +46,35 @@ export async function replaceCareerMatches(
     throw new Error("Career recommendations could not be saved. Please try again.");
   }
 }
+
+export async function updateAssessmentSessionProgress(
+  userId: string,
+  sessionId: string,
+  progress: {
+    current_question_id: string | null;
+    current_layer_id: string | null;
+    last_activity_at: string;
+  },
+) {
+  return getTrustedDataClient()
+    .from("ae_sessions")
+    .update(progress)
+    .eq("id", sessionId)
+    .eq("user_id", userId)
+    .select("id")
+    .maybeSingle();
+}
+
+export async function completeAssessmentSession(
+  userId: string,
+  sessionId: string,
+  completedAt: string,
+) {
+  return getTrustedDataClient()
+    .from("ae_sessions")
+    .update({ status: "completed", completed_at: completedAt, last_activity_at: completedAt })
+    .eq("id", sessionId)
+    .eq("user_id", userId)
+    .select("id")
+    .maybeSingle();
+}

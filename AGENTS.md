@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep privileged career-match writes and AI prompt reads inside server-only helpers, with each caller authenticated before access, to prevent user-supplied scores or prompt templates from crossing the trust boundary.
+- Keep assessment-session state updates in authenticated server-only helpers, so clients cannot forge progress or completion status.
