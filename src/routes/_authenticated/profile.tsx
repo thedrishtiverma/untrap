@@ -5,6 +5,7 @@ import { AppShell } from "@/components/AppShell";
 import { supabase } from "@/integrations/supabase/client";
 import { LogOut, Loader2, User } from "lucide-react";
 import { toast } from "sonner";
+import { SignalMap } from "@/components/SignalMap";
 
 export const Route = createFileRoute("/_authenticated/profile")({
   head: () => ({ meta: [
@@ -46,7 +47,7 @@ function ProfilePage() {
   return (
     <AppShell>
       <header className="animate-break-up">
-        <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-accent">Your account</p>
+        <p className="section-kicker">Personal file</p>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl">Profile</h1>
         <p className="mt-2 max-w-lg text-sm text-muted-foreground">
           Manage your UNTRAP account. Edit your details to keep Saarthi&apos;s guidance personal to you.
@@ -57,7 +58,8 @@ function ProfilePage() {
         <div className="mt-10 flex justify-center"><Loader2 className="h-6 w-6 animate-spin text-foreground/40" /></div>
       ) : (
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <section className="rounded-3xl border border-border bg-card p-6 shadow-card">
+          <section className="dossier-card crop-marks relative overflow-hidden p-6">
+            <SignalMap compact className="pointer-events-none absolute -right-20 -top-7 w-72 opacity-30" />
             <div className="flex items-center gap-3">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-foreground/5 text-foreground">
                 <User className="h-5 w-5" strokeWidth={2.2} />
@@ -75,7 +77,7 @@ function ProfilePage() {
             </dl>
           </section>
 
-          <section className="rounded-3xl border border-border bg-card p-6 shadow-card">
+          <section className="dossier-card p-6">
             <h2 className="text-lg font-bold">Account</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Sign out of UNTRAP on this device. Your progress stays safe.

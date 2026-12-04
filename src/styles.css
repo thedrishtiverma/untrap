@@ -76,6 +76,7 @@
   --shadow-pop: 0 24px 60px -24px oklch(0.1 0 0 / 0.28);
   --shadow-orange: 0 16px 40px -16px oklch(0.68 0.2 39 / 0.45);
   --shadow-indigo: 0 16px 40px -16px oklch(0.32 0.15 280 / 0.45);
+  --shadow-map: 0 28px 80px -42px oklch(0.12 0.03 250 / 0.5);
 }
 
 :root {
@@ -185,10 +186,41 @@
     letter-spacing: -0.025em;
     font-weight: 700;
   }
+  ::selection { background: oklch(0.68 0.2 39 / .26); }
   /* 44px minimum tap target on all interactive controls */
   button, a[role="button"], [data-slot="button"] {
     min-height: 2.75rem;
   }
+}
+
+/* Shared visual language: field notes, calm mapping, and warm contrast. */
+@utility page-chrome {
+  background-image:
+    radial-gradient(860px 480px at 100% -8%, oklch(0.91 0.06 52 / .42), transparent 62%),
+    radial-gradient(760px 560px at -16% 62%, oklch(0.92 0.045 280 / .38), transparent 63%),
+    linear-gradient(180deg, oklch(0.985 0.004 95), oklch(0.968 0.006 88));
+  &:is(.dark *), .dark & {
+    background-image:
+      radial-gradient(900px 500px at 100% -8%, oklch(0.31 0.1 39 / .32), transparent 62%),
+      radial-gradient(760px 560px at -16% 62%, oklch(0.26 0.08 280 / .32), transparent 63%),
+      linear-gradient(180deg, oklch(0.13 0.008 250), oklch(0.10 0.008 250));
+  }
+}
+
+@utility section-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@utility dossier-card {
+  border: 1px solid color-mix(in oklab, var(--border), transparent 10%);
+  background: color-mix(in oklab, var(--card), transparent 4%);
+  box-shadow: var(--shadow-card);
+  border-radius: 1.25rem;
 }
 
 @utility font-serif {
@@ -216,6 +248,13 @@
     radial-gradient(800px 400px at 100% 0%, oklch(0.30 0.10 39 / 0.35), transparent 60%),
     radial-gradient(700px 400px at 0% 100%, oklch(0.25 0.10 280 / 0.35), transparent 60%),
     linear-gradient(180deg, oklch(0.14 0.005 80), oklch(0.10 0.005 80));
+}
+
+@utility untrap-gradient {
+  background-image:
+    radial-gradient(500px 220px at 100% 0%, oklch(0.36 0.13 280 / .72), transparent 70%),
+    radial-gradient(420px 260px at 0% 110%, oklch(0.42 0.15 39 / .68), transparent 72%),
+    linear-gradient(135deg, oklch(0.17 0.02 260), oklch(0.23 0.05 270));
 }
 
 @utility untrap-silver {
@@ -256,7 +295,7 @@
   100% { transform: translateY(4px); opacity: 0.6; }
 }
 @utility animate-breakthrough {
-  animation: breakthrough 2.4s cubic-bezier(.4,.0,.2,1) infinite;
+  animation: breakthrough 5.8s cubic-bezier(.4,.0,.2,1) infinite;
 }
 
 @keyframes rise-loop {
@@ -334,7 +373,35 @@
 @utility path-trace {
   stroke-dasharray: 600;
   stroke-dashoffset: 600;
-  animation: trace-kf 2.4s cubic-bezier(.4,0,.2,1) forwards;
+  animation: trace-kf 6.4s cubic-bezier(.4,0,.2,1) forwards;
 }
 @keyframes blink-kf { 50% { opacity: 0.2; } }
-@utility signal-blink { animation: blink-kf 1.6s steps(2) infinite; }
+@utility signal-blink { animation: blink-kf 3.2s steps(2) infinite; }
+
+.signal-map {
+  position: relative;
+  min-height: 13rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--border), transparent 10%);
+  border-radius: 1rem;
+  background-color: color-mix(in oklab, var(--card), transparent 8%);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    repeating-radial-gradient(ellipse at 75% 12%, transparent 0 25px, var(--grid) 26px 27px);
+  background-size: 28px 28px, 28px 28px, auto;
+  box-shadow: var(--shadow-map);
+}
+.signal-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.signal-map__route { fill: none; stroke: var(--accent); stroke-width: .75; vector-effect: non-scaling-stroke; stroke-dasharray: 260; stroke-dashoffset: 260; animation: signal-route 9s cubic-bezier(.4,0,.2,1) infinite both; }
+.signal-map__point { position: absolute; z-index: 1; width: .55rem; height: .55rem; transform: translate(-50%, -50%); border-radius: 999px; background: var(--foreground); opacity: .44; }
+.signal-map__point--destination { width: .82rem; height: .82rem; border: 2px solid var(--accent); background: var(--card); opacity: 1; box-shadow: 0 0 0 6px oklch(0.68 .2 39 / .12); animation: map-pulse 5.8s ease-in-out infinite; }
+.signal-map__coordinates, .signal-map__caption { position: absolute; z-index: 2; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: color-mix(in oklab, var(--foreground), transparent 42%); }
+.signal-map__coordinates { left: 1rem; top: .85rem; }
+.signal-map__caption { right: 1rem; bottom: .85rem; color: var(--accent); }
+.signal-map-compact { min-height: 8rem; }
+@keyframes signal-route { 0%, 12% { stroke-dashoffset: 260; opacity: 0; } 26% { opacity: 1; } 70%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes map-pulse { 0%, 100% { box-shadow: 0 0 0 5px oklch(0.68 .2 39 / .10); } 50% { box-shadow: 0 0 0 11px oklch(0.68 .2 39 / .025); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}

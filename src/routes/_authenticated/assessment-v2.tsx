@@ -9,6 +9,7 @@ import {
   SaveIndicator,
 } from "@/features/assessment/components/AssessmentChrome";
 import { autoAdvances } from "@/features/assessment/question-types";
+import { SignalMap } from "@/components/SignalMap";
 
 export const Route = createFileRoute("/_authenticated/assessment-v2")({
   head: () => ({
@@ -62,7 +63,8 @@ function AssessmentV2() {
     return (
       <AppShell>
         <div className="motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-4 motion-safe:duration-500">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          <SignalMap compact className="mb-8" />
+          <p className="section-kicker">
             Layer 1 of your journey
           </p>
           <h1 className="mt-3 text-balance text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl">

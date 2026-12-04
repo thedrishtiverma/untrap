@@ -20,8 +20,8 @@ export function AppShell({ children }: { children: ReactNode }) {
     path === to || (to !== "/dashboard" && path.startsWith(to));
 
   return (
-    <div className="min-h-screen untrap-ivory transition-colors duration-300">
-      <header className="sticky top-0 z-20 border-b border-foreground/8 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <div className="page-chrome min-h-screen transition-colors duration-300">
+      <header className="sticky top-0 z-20 border-b border-foreground/8 bg-background/75 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-5 md:py-6">
           <Link to="/dashboard" aria-label="UNTRAP home" className="flex items-center">
             <Logo size="md" />
@@ -55,7 +55,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-5 pt-6 pb-32 md:max-w-5xl md:pb-12">{children}</main>
+      <main className="relative mx-auto max-w-3xl px-5 pt-8 pb-32 md:max-w-5xl md:pt-10 md:pb-14">{children}</main>
 
       {/* Mobile bottom-nav */}
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-foreground/8 bg-background/95 backdrop-blur md:hidden">

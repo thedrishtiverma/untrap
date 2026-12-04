@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Logo } from "@/components/Logo";
 import { toast } from "sonner";
 import { Loader2, ArrowRight } from "lucide-react";
+import { SignalMap } from "@/components/SignalMap";
 
 export const Route = createFileRoute("/_authenticated/onboarding")({
   head: () => ({ meta: [
@@ -57,13 +58,15 @@ function Onboarding() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="page-chrome min-h-screen">
       <div className="mx-auto max-w-md px-5 py-8">
         <Logo size="md" />
-        <h1 className="mt-8 text-3xl font-bold tracking-tight">Tell us about you</h1>
+        <SignalMap compact className="mt-8" />
+        <p className="section-kicker mt-7">Profile calibration</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight">Tell us about you</h1>
         <p className="mt-2 text-sm text-muted-foreground">5 quick details. We use these to personalise your career report.</p>
 
-        <form onSubmit={save} className="mt-8 space-y-4">
+        <form onSubmit={save} className="dossier-card crop-marks mt-8 space-y-4 p-5">
           <Field label="Your name">
             <input value={name} onChange={(e) => setName(e.target.value)} required className={inputCls} placeholder="e.g. Aarav" />
           </Field>

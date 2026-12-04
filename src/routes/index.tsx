@@ -89,7 +89,7 @@ function Reveal({
 /* ============================================================== */
 function Landing() {
   return (
-    <div className="min-h-screen untrap-ivory">
+    <div className="page-chrome min-h-screen">
       <Nav />
       <Hero />
       <PainMirror />

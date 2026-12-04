@@ -25,6 +25,7 @@ import {
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { SignalMap } from "@/components/SignalMap";
 
 export const Route = createFileRoute("/_authenticated/chat")({
   head: () => ({ meta: [
@@ -80,13 +81,14 @@ function ChatPage() {
 
       <div className="flex h-[calc(100svh-14.5rem)] min-h-[560px] flex-col md:h-[calc(100svh-9.5rem)]">
         {/* Saarthi identity */}
-        <header className="shrink-0 rounded-3xl border border-border bg-card p-4 shadow-card">
+        <header className="dossier-card crop-marks relative shrink-0 overflow-hidden p-4">
+          <SignalMap compact className="pointer-events-none absolute -right-20 -top-7 w-72 opacity-35" />
           <div className="flex items-center gap-3.5">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-foreground shadow-inner">
               <BreakMark size={30} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
                 Your career mentor
               </p>
               <div className="mt-0.5 flex items-center gap-2.5">

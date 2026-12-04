@@ -7,6 +7,7 @@ import { AppShell } from "@/components/AppShell";
 import { CheckCircle2, Circle, Loader2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { SignalMap } from "@/components/SignalMap";
 
 export const Route = createFileRoute("/_authenticated/roadmap")({
   head: () => ({ meta: [
@@ -63,10 +64,12 @@ function RoadmapPage() {
   if (tasks.length === 0) {
     return (
       <AppShell>
-        <div className="rounded-3xl border border-dashed border-border bg-card p-8 text-center">
+        <div className="dossier-card crop-marks relative overflow-hidden p-8 text-center">
+          <SignalMap compact className="pointer-events-none absolute inset-x-5 bottom-5 opacity-35" />
           <Sparkles className="mx-auto h-10 w-10 text-accent" />
-          <h2 className="mt-4 text-xl font-bold">Your 30-day roadmap</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Tiny, doable weekly tasks built around your AI career report.</p>
+          <p className="section-kicker relative mt-4">Route not plotted</p>
+          <h2 className="relative mt-2 text-xl font-bold">Your 30-day roadmap</h2>
+          <p className="relative mt-1 text-sm text-muted-foreground">Tiny, doable weekly tasks built around your AI career report.</p>
           <button onClick={build} disabled={generating}
             className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-pop disabled:opacity-60">
             {generating ? <><Loader2 className="h-4 w-4 animate-spin" /> Building…</> : <>Build my plan</>}
@@ -78,10 +81,12 @@ function RoadmapPage() {
 
   return (
     <AppShell>
-      <div className="rounded-3xl border border-border bg-card p-5 shadow-card">
+      <div className="dossier-card crop-marks relative overflow-hidden p-5">
+        <SignalMap compact className="pointer-events-none absolute right-5 top-5 hidden w-48 opacity-55 md:block" />
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold">Your 30-day roadmap</h1>
+            <p className="section-kicker">Mission sequence</p>
+            <h1 className="mt-1 text-2xl font-bold">Your 30-day roadmap</h1>
             <p className="text-sm text-muted-foreground">{done} of {total} tasks done</p>
           </div>
           <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-secondary">
@@ -101,9 +106,9 @@ function RoadmapPage() {
 
       <div className="mt-6 space-y-6">
         {grouped.map(({ week, items }) => (
-          <section key={week}>
-            <h2 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary">
-              Week {week}
+          <section key={week} className="relative">
+            <h2 className="mb-3 flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-primary">
+              Week {String(week).padStart(2, "0")}
               <span className="h-px flex-1 bg-border" />
             </h2>
             <ul className="space-y-2">

@@ -5,6 +5,7 @@ import { lovable } from "@/integrations/lovable/index";
 import { Logo } from "@/components/Logo";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
+import { SignalMap } from "@/components/SignalMap";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -103,11 +104,14 @@ function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen untrap-ivory">
+    <div className="page-chrome min-h-screen">
       <div className="mx-auto flex min-h-screen max-w-md flex-col px-5 py-8">
         <Link to="/"><Logo size="md" /></Link>
 
-        <div className="mt-12 animate-break-up">
+        <SignalMap compact className="mt-8 opacity-80" />
+
+        <div className="mt-8 animate-break-up">
+          <p className="section-kicker">Your next coordinate</p>
           <h1 className="text-4xl font-extrabold tracking-tight text-foreground">
             {mode === "signup" ? (
               <>Start <span className="font-serif italic font-light">discovering</span> yourself.</>

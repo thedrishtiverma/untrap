@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { getLayer1Profile } from "@/features/assessment/api/layer1.functions";
 import { Layer1ProfileCard } from "@/features/assessment/components/Layer1ProfileCard";
 import type { Layer1Profile } from "@/features/assessment/types/layer1";
+import { SignalMap } from "@/components/SignalMap";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [
@@ -108,8 +109,9 @@ function Dashboard() {
 
         {/* Career identity card — Obsidian premium surface */}
         <p className="-mb-4 font-mono text-[10px] font-bold uppercase tracking-wider text-accent">[01] Direction file</p>
-        <div className="untrap-obsidian crop-marks relative overflow-hidden rounded-lg p-6 text-background shadow-pop">
-          <div className="absolute right-5 top-5 flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-background/70 backdrop-blur">
+        <div className="untrap-obsidian crop-marks relative overflow-hidden rounded-2xl p-6 text-background shadow-pop">
+          <SignalMap compact className="absolute inset-x-0 bottom-0 opacity-20 mix-blend-screen" />
+          <div className="absolute right-5 top-5 flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-background/70 backdrop-blur">
             <Sparkles className="h-3 w-3 text-accent" /> Direction
           </div>
           {s.hasReport ? (

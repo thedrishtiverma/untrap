@@ -8,6 +8,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { getLayer1Profile } from "@/features/assessment/api/layer1.functions";
 import { Layer1ProfileCard } from "@/features/assessment/components/Layer1ProfileCard";
 import type { Layer1Profile } from "@/features/assessment/types/layer1";
+import { SignalMap } from "@/components/SignalMap";
 
 export const Route = createFileRoute("/_authenticated/report")({
   head: () => ({ meta: [
@@ -84,7 +85,8 @@ function ReportPage() {
         ) : null}
         {report ? (
         <>
-        <div className="untrap-gradient rounded-3xl p-6 text-primary-foreground shadow-pop">
+        <div className="untrap-gradient crop-marks relative overflow-hidden rounded-2xl p-6 text-primary-foreground shadow-pop">
+          <SignalMap compact className="pointer-events-none absolute inset-x-0 bottom-0 opacity-20 mix-blend-screen" />
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary-foreground/80">
             <Sparkles className="h-3.5 w-3.5" /> Your career personality
           </div>
@@ -151,8 +153,8 @@ function ReportPage() {
 
 function Card({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="rounded-3xl border border-border bg-card p-5 shadow-card">
-      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-primary">
+    <div className="dossier-card p-5">
+      <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-primary">
         <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-primary/10">{icon}</span>
         {title}
       </div>
