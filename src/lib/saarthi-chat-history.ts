@@ -9,16 +9,20 @@ export type SaarthiHistoryTurn = {
   content: string;
 };
 
+export function isTrustedSaarthiMessage<T extends { role: string; is_trusted: boolean }>(
+  row: T,
+): row is T & { role: "user" | "assistant" } {
+  return row.role === "user" || (row.role === "assistant" && row.is_trusted);
+}
+
 export function getTrustedSaarthiHistory(rows: readonly SaarthiHistoryRow[]): SaarthiHistoryTurn[] {
   const turns: SaarthiHistoryTurn[] = [];
 
   for (const row of rows) {
-    if (row.role === "user") {
-      turns.push({ role: "user", content: row.content });
-    } else if (row.role === "assistant" && row.is_trusted) {
-      turns.push({ role: "assistant", content: row.content });
+    if (isTrustedSaarthiMessage(row)) {
+      turns.push({ role: row.role, content: row.content });
     }
   }
 
-  return turns;
+  return turns.slice(-20);
 }

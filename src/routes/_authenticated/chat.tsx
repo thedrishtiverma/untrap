@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
 import { chatWithSaarthi } from "@/lib/career.functions";
+import { isTrustedSaarthiMessage } from "@/lib/saarthi-chat-history";
 import { AppShell } from "@/components/AppShell";
 import { BreakMark } from "@/components/BreakMark";
 import {
@@ -54,9 +55,9 @@ function ChatPage() {
     (async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return;
-      const { data } = await supabase.from("chat_messages").select("id,role,content")
+      const { data } = await supabase.from("chat_messages").select("id,role,content,is_trusted")
         .eq("user_id", user.id).order("created_at").limit(50);
-      setMsgs((data as Msg[]) ?? []);
+      setMsgs((data ?? []).filter(isTrustedSaarthiMessage).map(({ id, role, content }) => ({ id, role, content })));
     })();
   }, []);
 
