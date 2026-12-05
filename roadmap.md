@@ -7,6 +7,7 @@
 - [ ] Continue requested career report and Layer 2 assessment wiring
 - [ ] Build Assessment v3 with a safe, explicit reassessment flow
 - [ ] Build UNTRAP Vocational family decision-support module from uploaded SIH brief
+- [ ] Redesign the public footer and add About, Contact, Privacy, and Terms pages
 - [ ] Add role-scoped access and verified-data-only safeguards for vocational features
 - [ ] Verify new vocational journeys and existing career report flows
 - [x] Prevent family-room members from changing or supplying invitation codes
