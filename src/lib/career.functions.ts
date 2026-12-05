@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 import { callLovableAIJSON, callLovableAI, type ChatMsg } from "./ai-gateway.server";
+import { getTrustedSaarthiHistory } from "./saarthi-chat-history";
 
 // ---------- Generate AI career report ----------
 const GenerateReportInput = z.object({
@@ -118,7 +119,7 @@ export const chatWithSaarthi = createServerFn({ method: "POST" })
     const [{ data: profile }, { data: report }, { data: history }] = await Promise.all([
       context.supabase.from("profiles").select("name,age,city,education_level,language").eq("id", context.userId).maybeSingle(),
       context.supabase.from("career_reports").select("personality,career_paths,obstacles").eq("user_id", context.userId).maybeSingle(),
-      context.supabase.from("chat_messages").select("role,content").eq("user_id", context.userId).order("created_at", { ascending: true }).limit(20),
+      context.supabase.from("chat_messages").select("role,content,is_trusted").eq("user_id", context.userId).order("created_at", { ascending: true }).limit(40),
     ]);
 
     const system = `You are Saarthi AI, a warm, intelligent career mentor for Indian students aged 15-24, especially from Tier-2/Tier-3 cities. Speak simply. Be supportive, never preachy. Acknowledge family pressure and financial reality. Give specific, doable next steps. Use the student's preferred language when natural. Use markdown sparingly.
@@ -129,16 +130,14 @@ ${report ? `Career direction: ${JSON.stringify(report.career_paths)}\nKnown obst
 
     const msgs: ChatMsg[] = [
       { role: "system", content: system },
-      ...((history ?? []).map((m) => ({ role: m.role as "user" | "assistant", content: m.content }))),
+      ...getTrustedSaarthiHistory(history ?? []),
       { role: "user", content: data.message },
     ];
 
     const reply = await callLovableAI({ messages: msgs, temperature: 0.7 });
 
-    await context.supabase.from("chat_messages").insert([
-      { user_id: context.userId, role: "user", content: data.message },
-      { user_id: context.userId, role: "assistant", content: reply },
-    ]);
+    const { saveSaarthiChatExchange } = await import("./trusted-data.server");
+    await saveSaarthiChatExchange(context.userId, data.message, reply);
 
     return { reply };
   });

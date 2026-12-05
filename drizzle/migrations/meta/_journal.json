@@ -43,6 +43,13 @@
       "when": 1796402183616,
       "tag": "0005_lock_invite_and_session_creation_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796443438513,
+      "tag": "0006_secure_saarthi_chat_replies",
+      "breakpoints": true
     }
   ]
 }

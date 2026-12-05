@@ -28,6 +28,18 @@ export function getTrustedDataClient() {
   return trustedClient;
 }
 
+export async function saveSaarthiChatExchange(userId: string, userMessage: string, assistantReply: string) {
+  const { error } = await getTrustedDataClient().from("chat_messages").insert([
+    { user_id: userId, role: "user", content: userMessage, is_trusted: false },
+    { user_id: userId, role: "assistant", content: assistantReply, is_trusted: true },
+  ]);
+
+  if (error) {
+    console.error("[saarthi-chat] message save failed", error.message);
+    throw new Error("Your reply could not be saved. Please try again.");
+  }
+}
+
 export async function replaceCareerMatches(
   userId: string,
   rows: Record<string, unknown>[],

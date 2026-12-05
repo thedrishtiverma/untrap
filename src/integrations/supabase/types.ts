@@ -1225,6 +1225,7 @@ export type Database = {
           content: string
           created_at: string
           id: string
+          is_trusted: boolean
           role: string
           user_id: string
         }
@@ -1233,6 +1234,7 @@ export type Database = {
           content: string
           created_at?: string
           id?: string
+          is_trusted?: boolean
           role: string
           user_id: string
         }
@@ -1240,6 +1242,7 @@ export type Database = {
           content?: string
           created_at?: string
           id?: string
+          is_trusted?: boolean
           role?: string
           user_id?: string
         }
