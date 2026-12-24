@@ -8,6 +8,7 @@
 - [ ] Build Assessment v3 with a safe, explicit reassessment flow
 - [ ] Build UNTRAP Vocational family decision-support module from uploaded SIH brief
 - [ ] Redesign the public footer and add About, Contact, Privacy, and Terms pages
+- [ ] Build the UNTRAP native phone app with the existing student account, Future Map, assessment, Saarthi, and progress
 - [ ] Add role-scoped access and verified-data-only safeguards for vocational features
 - [ ] Verify new vocational journeys and existing career report flows
 - [x] Prevent family-room members from changing or supplying invitation codes

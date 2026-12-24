@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "UNTRAP — Discover Yourself. De",
+    "name": "UNTRAP",
     "slug": "pfea108ad69294772804ce20685e71d3d",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/untrap-icon.png",
     "userInterfaceStyle": "automatic",
-    "scheme": "pfea108ad69294772804ce20685e71d3d",
+    "scheme": "untrap",
     "platforms": ["ios", "android", "web"],
     "ios": {
       "supportsTablet": false,

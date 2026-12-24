@@ -30,6 +30,7 @@ import { Route as AuthenticatedVocationalCounsellorRouteImport } from './routes/
 import { Route as AuthenticatedVocationalFamilyRouteImport } from './routes/_authenticated/vocational/family'
 import { Route as AuthenticatedVocationalInsightsRouteImport } from './routes/_authenticated/vocational/insights'
 import { Route as AuthenticatedVocationalTradesRouteImport } from './routes/_authenticated/vocational/trades'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as AuthenticatedVocationalFamilyIndexRouteImport } from './routes/_authenticated/vocational/family/index'
 import { Route as AuthenticatedVocationalFamilyDecisionIdRouteImport } from './routes/_authenticated/vocational/family/$decisionId'
 import { Route as AuthenticatedVocationalTradesIndexRouteImport } from './routes/_authenticated/vocational/trades/index'
@@ -148,6 +149,11 @@ const AuthenticatedVocationalTradesRoute =
     path: '/trades',
     getParentRoute: () => AuthenticatedVocationalRouteRoute,
   } as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedVocationalFamilyIndexRoute =
   AuthenticatedVocationalFamilyIndexRouteImport.update({
     id: '/',
@@ -193,6 +199,7 @@ export interface FileRoutesByFullPath {
   '/vocational/family': typeof AuthenticatedVocationalFamilyRouteWithChildren
   '/vocational/insights': typeof AuthenticatedVocationalInsightsRoute
   '/vocational/trades': typeof AuthenticatedVocationalTradesRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/vocational/': typeof AuthenticatedVocationalIndexRoute
   '/vocational/family/$decisionId': typeof AuthenticatedVocationalFamilyDecisionIdRoute
   '/vocational/trades/$slug': typeof AuthenticatedVocationalTradesSlugRoute
@@ -216,6 +223,7 @@ export interface FileRoutesByTo {
   '/vocational/compare': typeof AuthenticatedVocationalCompareRoute
   '/vocational/counsellor': typeof AuthenticatedVocationalCounsellorRoute
   '/vocational/insights': typeof AuthenticatedVocationalInsightsRoute
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/vocational': typeof AuthenticatedVocationalIndexRoute
   '/vocational/family/$decisionId': typeof AuthenticatedVocationalFamilyDecisionIdRoute
   '/vocational/trades/$slug': typeof AuthenticatedVocationalTradesSlugRoute
@@ -244,6 +252,7 @@ export interface FileRoutesById {
   '/_authenticated/vocational/family': typeof AuthenticatedVocationalFamilyRouteWithChildren
   '/_authenticated/vocational/insights': typeof AuthenticatedVocationalInsightsRoute
   '/_authenticated/vocational/trades': typeof AuthenticatedVocationalTradesRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
   '/_authenticated/vocational/': typeof AuthenticatedVocationalIndexRoute
   '/_authenticated/vocational/family/$decisionId': typeof AuthenticatedVocationalFamilyDecisionIdRoute
   '/_authenticated/vocational/trades/$slug': typeof AuthenticatedVocationalTradesSlugRoute
@@ -272,6 +281,7 @@ export interface FileRouteTypes {
     | '/vocational/family'
     | '/vocational/insights'
     | '/vocational/trades'
+    | '/api/public/version'
     | '/vocational/'
     | '/vocational/family/$decisionId'
     | '/vocational/trades/$slug'
@@ -295,6 +305,7 @@ export interface FileRouteTypes {
     | '/vocational/compare'
     | '/vocational/counsellor'
     | '/vocational/insights'
+    | '/api/public/version'
     | '/vocational'
     | '/vocational/family/$decisionId'
     | '/vocational/trades/$slug'
@@ -322,6 +333,7 @@ export interface FileRouteTypes {
     | '/_authenticated/vocational/family'
     | '/_authenticated/vocational/insights'
     | '/_authenticated/vocational/trades'
+    | '/api/public/version'
     | '/_authenticated/vocational/'
     | '/_authenticated/vocational/family/$decisionId'
     | '/_authenticated/vocational/trades/$slug'
@@ -337,6 +349,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -488,6 +501,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedVocationalTradesRouteImport
       parentRoute: typeof AuthenticatedVocationalRouteRoute
     }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/vocational/family/': {
       id: '/_authenticated/vocational/family/'
       path: '/'
@@ -617,6 +637,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
