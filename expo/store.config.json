@@ -1,0 +1,33 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "UNTRAP",
+        "subtitle": "A fresh start for your phone",
+        "description": "UNTRAP is a new mobile app with a clean, modern design built for iPhone.\n\nSign in securely and pick up where you left off. Your session stays protected on your device, and the interface responds with smooth animations and subtle haptic feedback.\n\nThe app supports notifications and quick actions from your home screen, so getting back in takes a single tap.\n\nDownload UNTRAP and get started.",
+        "keywords": [
+          "login",
+          "secure",
+          "haptics",
+          "quick",
+          "actions",
+          "alerts",
+          "account",
+          "smooth",
+          "design"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Untrap",
+        "shortDescription": "A clean, modern app with secure sign-in, notifications and smooth design.",
+        "fullDescription": "UNTRAP is a mobile app built around a clean, modern interface and a simple sign-in flow.\n\nSecure sign-in\nCreate an account or log in with an external provider. Your session is stored safely on the device using secure storage, so you stay signed in without repeating the process each time.\n\nSmooth, polished design\nEnjoy fluid animations, gradient backgrounds, blur and glass effects, and crisp vector icons. Gesture support and haptic feedback make every tap feel responsive.\n\nNotifications and quick actions\nStay informed with push notifications, and use shortcuts from your launcher to jump straight into the app.\n\nReliable on your device\nThe app adapts to different screen sizes and respects safe areas, so content looks right on phones of all shapes.\n\nInstall the app and see how simple a modern mobile experience can be."
+      }
+    }
+  }
+}
