@@ -1,6 +1,7 @@
 // UNTRAP V1 backend server functions (new schema).
 // These run on the server, authenticate via Supabase, and use Lovable AI.
 import { createServerFn } from "@tanstack/react-start";
+import { nextTaskProgress } from "./task-progress";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 import { callLovableAI, callLovableAIJSON, type ChatMsg } from "./ai-gateway.server";
@@ -210,22 +211,32 @@ export const setTaskCompleted = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => TaskInput.parse(d))
   .handler(async ({ data, context }) => {
-    const { error } = await context.supabase.from("daily_tasks")
+    // Only a real state change counts: the filter on the previous value makes
+    // repeated or unknown task ids a no-op, so totals cannot be inflated.
+    const { data: changed, error } = await context.supabase.from("daily_tasks")
       .update({ completed: data.completed, completion_date: data.completed ? new Date().toISOString() : null })
-      .eq("id", data.task_id).eq("user_id", context.userId);
+      .eq("id", data.task_id).eq("user_id", context.userId).eq("completed", !data.completed)
+      .select("id");
     if (error) { console.error("[server] db error", error?.message); throw new Error("Something went wrong. Please try again."); }
+    if (!changed?.length) return { ok: true };
 
+    const [{ data: prog }, { count, error: countError }] = await Promise.all([
+      context.supabase.from("user_progress").select("*").eq("user_id", context.userId).maybeSingle(),
+      context.supabase.from("daily_tasks").select("id", { count: "exact", head: true })
+        .eq("user_id", context.userId).eq("completed", true),
+    ]);
+    if (countError) { console.error("[server] db error", countError.message); throw new Error("Something went wrong. Please try again."); }
+
+    const next = nextTaskProgress(prog?.current_streak ?? 0, count ?? 0, data.completed);
+    await context.supabase.from("user_progress").upsert({
+      user_id: context.userId,
+      tasks_completed: next.tasksCompleted,
+      current_streak: next.currentStreak,
+      career_clarity_score: prog?.career_clarity_score ?? 0,
+      confidence_score: prog?.confidence_score ?? 0,
+      skill_progress: prog?.skill_progress ?? {},
+    }, { onConflict: "user_id" });
     if (data.completed) {
-      const { data: prog } = await context.supabase.from("user_progress")
-        .select("*").eq("user_id", context.userId).maybeSingle();
-      await context.supabase.from("user_progress").upsert({
-        user_id: context.userId,
-        tasks_completed: (prog?.tasks_completed ?? 0) + 1,
-        current_streak: (prog?.current_streak ?? 0) + 1,
-        career_clarity_score: prog?.career_clarity_score ?? 0,
-        confidence_score: prog?.confidence_score ?? 0,
-        skill_progress: prog?.skill_progress ?? {},
-      }, { onConflict: "user_id" });
       await context.supabase.from("analytics_events").insert({
         user_id: context.userId, event_name: "task_completed", properties: { task_id: data.task_id },
       });

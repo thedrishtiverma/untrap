@@ -13,3 +13,4 @@
 - [ ] Verify new vocational journeys and existing career report flows
 - [x] Prevent family-room members from changing or supplying invitation codes
 - [x] Prevent direct assessment-session updates or inserts from setting completion status
+- [x] Bind assessment answers and evidence to the student's own session, lock concern authorship, and count only real task completions

@@ -50,6 +50,13 @@
       "when": 1796443438513,
       "tag": "0006_secure_saarthi_chat_replies",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798787954269,
+      "tag": "0007_bind_assessment_rows_and_concern_authors",
+      "breakpoints": true
     }
   ]
 }
