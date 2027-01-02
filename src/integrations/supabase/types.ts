@@ -1299,6 +1299,34 @@ export type Database = {
           },
         ]
       }
+      daily_untrap_log: {
+        Row: {
+          created_at: string
+          day: string
+          id: string
+          lesson_slug: string
+          reflection: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day: string
+          id?: string
+          lesson_slug: string
+          reflection?: string | null
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          id?: string
+          lesson_slug?: string
+          reflection?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       knowledge_base: {
         Row: {
           category: string | null
@@ -1370,6 +1398,7 @@ export type Database = {
       roadmap_tasks: {
         Row: {
           completed: boolean
+          completed_at: string | null
           created_at: string
           description: string
           id: string
@@ -1381,6 +1410,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           completed?: boolean
+          completed_at?: string | null
           created_at?: string
           description: string
           id?: string
@@ -1391,6 +1421,7 @@ export type Database = {
         }
         Update: {
           completed?: boolean
+          completed_at?: string | null
           created_at?: string
           description?: string
           id?: string

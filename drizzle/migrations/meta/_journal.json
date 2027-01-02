@@ -57,6 +57,13 @@
       "when": 1798787954269,
       "tag": "0007_bind_assessment_rows_and_concern_authors",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798872213784,
+      "tag": "0008_daily_untrap_log_and_task_completion_time",
+      "breakpoints": true
     }
   ]
 }
